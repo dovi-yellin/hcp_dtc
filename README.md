@@ -34,6 +34,17 @@ These scripts load precomputed subject-level criticality marker, tSNR, PSD, and 
 
 Figures 5 and S5 additionally require the demean regional PSD tensor `data/all_subjects_all_rois_psd_tensor_raw_centered.pickle`. Build it once from the per-subject time-course pickles with `python scripts/build_regional_psd_tensor.py`, then run the figure scripts.
 
+## Data Provenance
+
+The empirical data are HCP Young Adult 7T resting-state fMRI. [`DATA.md`](DATA.md) covers:
+
+- the source and the 40 participants;
+- preprocessing and the export format;
+- the verified parcel order;
+- how to download the same files.
+
+Supporting tables are in `provenance/` and scripts in `scripts/data_provenance/`.
+
 ## How To Install
 
 Clone this repository and install dependencies:

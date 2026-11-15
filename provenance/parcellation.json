@@ -1,0 +1,10 @@
+{
+ "label_file": "HCP_PhaseTwo/Q1-Q6_RelatedParcellation210/MNINonLinear/fsaverage_LR32k/Q1-Q6_RelatedParcellation210.CorticalAreas_dil_Colors.32k_fs_LR.dlabel.nii",
+ "release": "Glasser et al. 2016 HCP-MMP1.0 (local folder Glasser_et_al_2016_HCP_MMP1.0_v6_RVVG)",
+ "sha256": "da068704b93541fe9d77b331a98c52920680cc5a50c234f9577a3f14c7001261",
+ "n_parcels": 360,
+ "n_cortical_vertices": 59412,
+ "mesh": "32k fs_LR",
+ "export_order": "Left hemisphere first, then right; within each hemisphere in ascending label key. In this label file the left-hemisphere keys are 181-360 and the right 1-180, so the order is Glasser region IDs 1-180 (left) then 201-380 (right). Vertices are in ascending grayordinate order within each parcel.",
+ "network_partition": "Cole-Anticevic Brain-wide Network Partition (CAB-NP) v1.1, https://github.com/ColeLab/ColeAnticevicNetPartition"
+}
