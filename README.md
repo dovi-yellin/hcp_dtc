@@ -60,6 +60,17 @@ python -m unittest discover -s tests -p test_figure_S3.py -v
 
 The complete test suite (`python -m unittest discover -s tests -v`) also runs the existing infrastructure import smoke tests, which require the full repository dependencies in `requirements.txt`.
 
+## Data Provenance
+
+The empirical data are HCP Young Adult 7T resting-state fMRI. [`DATA.md`](DATA.md) covers:
+
+- the source and the participants (discovery and held-out cohorts);
+- preprocessing and the export format;
+- the verified parcel order;
+- how to download the same files and rebuild the subject-level files.
+
+Supporting tables are in `provenance/` and scripts in `scripts/data_provenance/`.
+
 ## How To Install
 
 Clone this repository and install dependencies:
