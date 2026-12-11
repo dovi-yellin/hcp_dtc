@@ -41,7 +41,7 @@ The empirical data are HCP Young Adult 7T resting-state fMRI. [`DATA.md`](DATA.m
 - the source and the 40 participants;
 - preprocessing and the export format;
 - the verified parcel order;
-- how to download the same files.
+- how to download the same files and rebuild the subject-level files.
 
 Supporting tables are in `provenance/` and scripts in `scripts/data_provenance/`.
 

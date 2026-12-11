@@ -13,8 +13,8 @@ Put them in ~/.aws/credentials under a profile, e.g. [hcp], and install boto3.
   python hcp7t_download.py download --out /data/hcp7t --subjects paper --runs REST1 --profile hcp --dry-run
   python hcp7t_download.py download --out /data/hcp7t --subjects paper --runs REST1 --profile hcp
 
---subjects takes 'paper' (the 40 participants in provenance/participants.csv) or a
-comma-separated list of HCP IDs.
+--subjects takes 'paper' (the 40 participants in provenance/participants.csv), 'heldout' (the 40
+in provenance/participants_heldout.csv) or a comma-separated list of HCP IDs.
 """
 from __future__ import annotations
 
@@ -54,8 +54,9 @@ def sha256(path, chunk=8 << 20):
 
 
 def select_subjects(spec):
-    if spec == "paper":
-        with open(PARTICIPANTS, newline="", encoding="utf-8") as f:
+    lists = {"paper": PARTICIPANTS, "heldout": PARTICIPANTS.with_name("participants_heldout.csv")}
+    if spec in lists:
+        with open(lists[spec], newline="", encoding="utf-8") as f:
             return [r["hcp_id"] for r in csv.DictReader(f)]
     return [s.strip() for s in spec.split(",") if s.strip()]
 
