@@ -105,4 +105,5 @@ For the held-out cohort, pass `--subjects heldout` to both scripts. Its files ar
 ## Data availability
 
 The HCP data are not redistributed in this repository, and no participant-level data, raw or
-derived, are included. Files placed in `data/` are git-ignored.
+derived, are included. Files placed in `data/` are git-ignored, except the simulation-only
+summaries for Supplementary Figure S3 in `data/figure_S3/`, which contain no participant data.
