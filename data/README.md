@@ -10,3 +10,9 @@ Large raw, intermediate, or derived datasets should not be committed to Git. Kee
 - `provenance.json`: model/observation settings, checksums, sampling definition and the verified finite-range fit.
 
 These files contain no HCP observations, participant identifiers or participant-derived statistics. They are sufficient for `python scripts/make_figure_S3.py` and are narrowly allowlisted in `.gitignore`; other local datasets remain ignored.
+
+`figure_7/` contains intentionally tracked **aggregate** source tables for the updated
+Figure 7: regional means/SEMs, pooled density evaluations, frozen held-out prediction
+bins for two separately identified cohorts, and simulation calibration means.
+They contain no individual participant measurements or time series. See
+[`figure_7/README.md`](figure_7/README.md) for the data dictionary and replay scope.

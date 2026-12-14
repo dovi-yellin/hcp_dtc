@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "source_commit": "3a1f483f4164536b96d1201f50537a8e1704183d",
+  "source_plot_script_sha256": "65dc4095583965398e0abf8c7fccfb08a6f18fc9e7af44902b9f8b5a11fe46b3",
+  "selected_cohort": "original20",
+  "selected_png_sha256": "85a8d1f400db75b7f9943b0598afcebb1f74ee2c007a3db310fc6d327115e3b6",
+  "source_files": {
+    "additional40_bins.csv": "b8920973dc1e8301ab4bfba3cc4a717705b93b420c8a46376c3790594b196548",
+    "auditory_means.csv": "16e8edd14ec1f9dc2a42306d9d5db9a0068a12a25544b535a3bb58d4123ba235",
+    "original20_bins.csv": "90fc30a105d6cb396544505c3daf7d2eae41b56e8bef98cb2f65325fb800fca4",
+    "regional_color_scale.csv": "8ac38e45ebe6546a7ea66d6e44142bdc1673205e5ac3ad77a43a8a8ffe051135",
+    "regional_kde_curves.csv": "746d8242f304e17474c67c095a87ed70774929877f48e45d77f4302f6efaf70e",
+    "regional_means.csv": "6049cceb82e87cd480981a83e4f69d8e687a2135a9d4d334e6ff8d78a347ee9a",
+    "simulation_calibration.csv": "e1e4a4dadaae1584498f40ca95e54918104cddaa25d936f39293b27dc2d377f8"
+  },
+  "model": {
+    "tau_ms": 120,
+    "connection_probability": 0.04,
+    "units": 400,
+    "effective_filter_peak_s": 1.3,
+    "window_seconds": 300,
+    "realizations_per_gain": 5,
+    "windows_per_realization": 4,
+    "kappa": 66.69125736849384,
+    "simulation_fit_R2": 0.9946127974836101,
+    "fALFF_support": [
+      0.32843942595733844,
+      0.6310441847438362
+    ],
+    "gain_inference": "Linear interpolation of log(1-G) against simulated fALFF; no extrapolation",
+    "empirical_fit": "Training-only regional baselines and one nonnegative shared response scale per model; equal total participant weight"
+  },
+  "panels": {
+    "A": "50-point KDE per left-hemisphere ROI, equal-participant mixture of unaveraged within-ROI pairs, original40",
+    "B": "360 original40 ROI means from the existing rFCD histogram-peak marker source",
+    "C": "11 equal-count bins of supported held-out cells; mean deviations from training regional rFCD means; descriptive cell SEM",
+    "D": "13 auditory ROI fALFF means and participant SEM across original40",
+    "E": "Same pooled KDEs as A, rescaled to equal ridge height"
+  },
+  "peak_definition": "Left edge of the highest-count bin of a 100-bin equal-width histogram of within-ROI pairwise Pearson correlations; not a KDE mode",
+  "panel_B_source_crosscheck": {
+    "max_abs_difference_vs_direct_peak_ROI_means": 0.00087435,
+    "regions_differing_over_1e_6": 1,
+    "retained_original_marker_source": true,
+    "cause": "not established"
+  },
+  "cohorts": {
+    "original20": {
+      "training_participants": 20,
+      "test_participants": 20,
+      "coverage": {
+        "supported_cells": 6618,
+        "total_cells": 7200,
+        "fraction": 0.9191666666666667,
+        "min_regions_per_participant": 220,
+        "max_regions_per_participant": 357
+      },
+      "models": {
+        "linear_regression": {
+          "mean_MAE": 0.050553019435341164,
+          "median_R2": 0.6581024163433808,
+          "mean_RMSE": 0.0681670579485111,
+          "median_Pearson": 0.8329473009022001
+        },
+        "rational": {
+          "mean_MAE": 0.05052207974551533,
+          "median_R2": 0.6612794214824731,
+          "mean_RMSE": 0.06815032378649392,
+          "median_Pearson": 0.8359698819105117
+        }
+      },
+      "rational_minus_linear": {
+        "mean_MAE_difference": -3.093968982584676e-05,
+        "MAE_difference_CI95": [
+          -0.0004209885728105247,
+          0.00035242702821465126
+        ],
+        "median_R2_difference": 0.0031770051390922482,
+        "R2_difference_CI95": [
+          -0.016685439739371866,
+          0.02007864647596691
+        ]
+      },
+      "shared_response_scales": {
+        "linear_regression": 0.8422134728895005,
+        "rational": 0.3923944345612625
+      }
+    },
+    "additional40": {
+      "training_participants": 40,
+      "test_participants": 40,
+      "coverage": {
+        "supported_cells": 12989,
+        "total_cells": 14400,
+        "fraction": 0.9020138888888889,
+        "min_regions_per_participant": 216,
+        "max_regions_per_participant": 355
+      },
+      "models": {
+        "linear_regression": {
+          "mean_MAE": 0.04833459091999592,
+          "median_R2": 0.6576570480177754,
+          "mean_RMSE": 0.06547309114056085,
+          "median_Pearson": 0.8348352817546866
+        },
+        "rational": {
+          "mean_MAE": 0.04809955131320602,
+          "median_R2": 0.6575979649353784,
+          "mean_RMSE": 0.0652059745404713,
+          "median_Pearson": 0.8380176375445669
+        }
+      },
+      "rational_minus_linear": {
+        "mean_MAE_difference": -0.0002350396067898962,
+        "MAE_difference_CI95": [
+          -0.0004926852406798068,
+          1.706563424568185e-05
+        ],
+        "median_R2_difference": -5.908308239699345e-05,
+        "R2_difference_CI95": [
+          -0.009976517091902948,
+          0.01540969215646963
+        ]
+      },
+      "shared_response_scales": {
+        "linear_regression": 0.8595074247807022,
+        "rational": 0.39785833241585034
+      }
+    }
+  }
+}

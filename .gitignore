@@ -94,3 +94,16 @@ dmypy.json
 *.eps
 *.bak
 * - Copy.*
+
+# Narrowly tracked aggregate source tables for the Figure 7 replay.
+!/data/figure_7/
+/data/figure_7/*
+!/data/figure_7/README.md
+!/data/figure_7/provenance.json
+!/data/figure_7/regional_means.csv
+!/data/figure_7/auditory_means.csv
+!/data/figure_7/regional_kde_curves.csv
+!/data/figure_7/regional_color_scale.csv
+!/data/figure_7/simulation_calibration.csv
+!/data/figure_7/original20_bins.csv
+!/data/figure_7/additional40_bins.csv
