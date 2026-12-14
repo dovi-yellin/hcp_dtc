@@ -1,2 +1,7 @@
 # Keep the checksummed simulation summary identical across operating systems.
 data/figure_S3/*.csv text eol=lf
+
+# Preserve checksummed aggregate sources across platforms.
+data/figure_7/*.csv text eol=lf
+# Keep the reviewed Matplotlib SVG byte-identical, including generated path whitespace.
+docs/figures/figure_7.svg -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol linguist-generated=true

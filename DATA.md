@@ -104,6 +104,11 @@ For the held-out cohort, pass `--subjects heldout` to both scripts. Its files ar
 
 ## Data availability
 
-The HCP data are not redistributed in this repository, and no participant-level data, raw or
-derived, are included. Files placed in `data/` are git-ignored, except the simulation-only
-summaries for Supplementary Figure S3 in `data/figure_S3/`, which contain no participant data.
+The HCP recordings and participant-level data, raw or derived, are not redistributed.
+Files placed in `data/` are git-ignored, with two narrowly allowlisted exceptions:
+simulation-only summaries for Supplementary Figure S3 in `data/figure_S3/`, and
+[aggregate Figure 7 source tables](data/figure_7/README.md) in `data/figure_7/`.
+The latter contain group regional means/SEMs, pooled KDE evaluations, 11-bin
+held-out prediction summaries per cohort, and simulation-only calibration means.
+They contain no individual measurements or time series. They support standalone
+figure replay; they cannot reconstruct participant-level model fitting or scores.
