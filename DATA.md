@@ -92,7 +92,7 @@ is applied downstream in `get_subject_rois_tc`.
    the 300-volume segment and writes `data/hcp_subject_n<i>.pickle`. It applies no filtering,
    regression or normalisation, and checks the label file against its SHA-256. It needs
    `nibabel`.
-3. **Analyse.** Run the analysis and figure scripts listed in the [README](README.md).
+3. **Analyse.** See the [reproduction guide](docs/reproduction.md) for analysis scripts and required inputs.
 
 ```bash
 python scripts/data_provenance/hcp7t_download.py download --out /path/outside/repo --subjects paper --runs REST1 --profile hcp
