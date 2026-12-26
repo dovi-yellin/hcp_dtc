@@ -1,5 +1,6 @@
 # Keep the checksummed simulation summary identical across operating systems.
 data/figure_S3/*.csv text eol=lf
+data/figure_4/*.csv text eol=lf
 
 # Preserve checksummed aggregate sources across platforms.
 data/figure_7/*.csv text eol=lf

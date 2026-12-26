@@ -4,6 +4,10 @@ This directory is reserved for local datasets used by the HCP DTC analyses.
 
 Large raw, intermediate, or derived datasets should not be committed to Git. Keep them on local storage, institutional storage, or another controlled data system, and document the expected filenames and provenance here as the analysis pipeline stabilizes.
 
+[`figure_4/`](figure_4/README.md) contains the simulation results needed for
+Figure 4A–D alongside the regional means in `figure_7/` and the 120 ms
+simulation summaries in `figure_S3/`.
+
 `figure_S3/` contains the small, intentionally tracked **simulation-only** source summaries for the revised Supplementary Figure S3:
 
 - `tau120_network_means.csv`: 210 rows, one four-window fALFF mean for each of 14 network-and-input realizations at 15 actual stability margins.

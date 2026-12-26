@@ -81,6 +81,13 @@ dmypy.json
 /data/figure_S3/*
 !/data/figure_S3/tau120_network_means.csv
 !/data/figure_S3/provenance.json
+!/data/figure_4/
+/data/figure_4/*
+!/data/figure_4/README.md
+!/data/figure_4/provenance.json
+!/data/figure_4/single_windows.csv
+!/data/figure_4/network_means.csv
+!/data/figure_4/lh_simulations.csv
 /results/*
 !/results/README.md
 /figures/*
