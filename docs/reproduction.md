@@ -1,97 +1,110 @@
 # Reproducing the analyses
 
-You can regenerate two plots from summaries included in this repository.
-These commands check the archived inputs and redraw the results without HCP
-recordings, new simulations or participant-level fitting.
+Start with the bundled summaries to redraw selected results without downloading
+Human Connectome Project (HCP) data. To analyze individual recordings or run
+the older plotting scripts, use the separate analysis environment below.
+The [figure table](#figure-table) lists the inputs and limits of each workflow.
 
-## Setup
+## Set up Python
 
-Use Python 3.11 or later. The standalone scripts were tested with Python 3.12.10.
+Use Python 3.12 and run commands from the repository root. The examples below
+use Bash. On Windows, activate the environment in PowerShell with
+`.\.venv\Scripts\Activate.ps1` instead of the `source` command.
 
 ```bash
 git clone https://github.com/dovi-yellin/hcp_dtc.git
 cd hcp_dtc
 python -m venv .venv
-```
-
-Activate the environment with `source .venv/bin/activate` on macOS or Linux,
-or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Run the following
-commands from the repository root.
-
-## Figure 7 — Local correlations and held-out prediction
-
-```bash
-python -m pip install -r requirements-figure-7.txt
-python scripts/make_figure_7.py
-python -m unittest discover -s tests -p test_figure_7.py -v
-```
-
-The default plot uses 20 training and 20 test participants from the original
-cohort. To also plot the comparison trained on all 40 original participants
-and tested on 40 additional participants, run
-`python scripts/make_figure_7.py --cohort both`. Use `--cohort additional40`
-for the second comparison alone.
-
-The script writes the full figure, a separate panel C and a verification
-record to `figures/figure_7/`. The [aggregate tables](../data/figure_7/README.md)
-include the mean predictions in each fALFF bin. The script checks the
-simulation calibration and plots those means. The [caption](figure_7_caption.md)
-gives the unbinned prediction scores, which cannot be recovered from the bin
-means alone.
-
-## Supplementary Figure S3 — Simulated fALFF and gain
-
-```bash
-python -m pip install -r requirements-figure-S3.txt
-python scripts/make_figure_S3.py
-python -m unittest discover -s tests -p test_figure_S3.py -v
-```
-
-The script checks the power-law fit over the original gain interval using
-[simulation summaries](../data/figure_S3/) from 14 independent realizations
-at 15 gain levels. It then displays the same fit over the full simulated
-range to show where the approximation breaks down. The plot, caption, source
-table and verification record go to `figures/figure_S3/`. See the
-[caption](figure_S3_caption.md) for the sampling and fit details.
-
-Both scripts export PNG, SVG and PDF by default. Use `--formats png,svg`
-to select formats or `--output-dir PATH` to choose an output directory.
-Fonts can affect rendering across systems.
-
-## Analyses requiring local data
-
-Follow the [data preparation guide](../DATA.md) for HCP access, participant
-lists, parcel order and subject-level files. Install the core dependencies
-with `python -m pip install -r requirements.txt`. Individual scripts also
-use packages such as `pandas`, `nitime`, `nilearn` and `hcp_utils`. Check each
-script's imports and inputs before running it.
-
-| Script | Analysis |
-| --- | --- |
-| [fig_2_emprical_vs_simulated_TCs.py](../scripts/fig_2_emprical_vs_simulated_TCs.py) | Empirical and simulated time courses (Figure 2) |
-| [HCP_criticality_markers_analysis.py](../scripts/HCP_criticality_markers_analysis.py) | Cortical maps, regional rankings and participant comparisons (Figures 3, 4A, 4E, 6, S1, S2 and S7) |
-| [make_figure_5.py](../scripts/make_figure_5.py) | Regional power spectra and spectral shape (Figure 5) |
-| [make_figure_S5.py](../scripts/make_figure_S5.py) | Empirical, analytical and simulated power spectra (Supplementary Figure S5) |
-
-These workflows use local files in `data/` and, for some comparisons,
-simulation outputs in `results/`. The scripts for Figures 5 and S5 require
-regional power spectra and precomputed criticality markers. To build the
-additional tensor of power spectra from demeaned participant time courses,
-run the following once after preparing the subject files.
-
-```bash
-python scripts/build_regional_psd_tensor.py
-```
-
-This writes `data/all_subjects_all_rois_psd_tensor_raw_centered.pickle`.
-The input lists at the top of both plotting scripts identify the other
-required files.
-
-## Tests
-
-With the core dependencies and the standalone plotting dependencies installed,
-run the numerical, plotting and import tests from the repository root.
-
-```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-figure-4.txt -r requirements-figure-7.txt -r requirements-figure-S3.txt
+python -m pip check
 python -m unittest discover -s tests -v
 ```
+
+For a single bundled plot, install just its `requirements-figure-<number>.txt`
+file and run the linked script in the [figure table](#figure-table).
+Use the figure number alone for a subset of panels, such as `4` for 4A–D.
+The full test suite checks imports, numerical results, source checksums and plotting
+from the bundled summaries. The standalone scripts write PNG, SVG, PDF and
+`verification.json` files under `figures/`. Use `--output-dir PATH` to choose
+a destination or `--formats png,svg` to select formats. Fonts can affect rendering.
+
+## Run a small simulation
+
+To check the [rate model](../infrastructure/rate_model.py) without HCP data,
+start Python from the repository root and run this one-second example.
+
+```python
+import numpy as np
+from infrastructure import RateModel, initParams
+
+np.random.seed(1)
+params = initParams(N=32, stabilize_time=0, total_time=1)
+params.tau = 120.0
+rates = RateModel(params).run_local_circuit()["r_store"]
+print(rates.shape, np.isfinite(rates).all())  # (1000, 32) True
+```
+
+This checks that the model produces finite firing rates. Recreating a study
+simulation also requires its network settings, random seeds, observation
+filter and averaging procedure. The standalone plotting scripts read archived
+results and do not run those simulations or refit participant-level models.
+
+## Prepare the analysis environment
+
+The older plotting scripts use `matplotlib.cm.get_cmap`, which is absent from
+the standalone environment. Create a separate environment for these scripts
+and for the [HCP preparation tools](../scripts/data_provenance/). In PowerShell
+use `..\hcp-dtc-analysis\Scripts\Activate.ps1` for activation.
+
+```bash
+deactivate
+python -m venv ../hcp-dtc-analysis
+source ../hcp-dtc-analysis/bin/activate
+python -m pip install -r requirements.txt numpy==2.3.5 scipy==1.18.1 matplotlib==3.10.8
+python -m pip install nibabel==5.3.2 nitime==0.12.1 pandas boto3 h5py nilearn hcp-utils
+python -m pip check
+```
+
+Follow [DATA.md](../DATA.md) for access, the REST1 download, parcel order
+and creation of `data/hcp_subject_n<i>.pickle`. Keep participant data local.
+The subject files contain vertex time courses. Several workflows also need
+derived files that the public scripts do not yet build.
+
+- The [regional marker script](../scripts/HCP_criticality_markers_analysis.py)
+  reads `criticality_markers_subject_n*.pickle`, `tsnr_metrics_subject_n*.pickle`,
+  `Glasser_2016_Table_my_Hierarchy_2.csv` and `all_subjects_all_rois_mean_fcd_concat.pickle`
+  from `data/`, then reads simulation CSVs from `results/`. It runs several
+  analyses in sequence and displays plots interactively.
+- For the spectral analyses, run `python scripts/build_regional_psd_tensor.py`
+  after preparing all 40 original subject files. It builds
+  `data/all_subjects_all_rois_psd_tensor_raw_centered.pickle` from demeaned
+  signals. The scripts also require `data/all_subjects_all_rois_mean_psd_v2.pickle`
+  from standardized signals and the per-subject criticality markers.
+
+## Figure table
+
+Run a linked script with `python scripts/<filename>` from the repository root.
+**Bundled** means the plot can be regenerated from included summaries.
+**Local inputs** means a dedicated script requires additional files.
+**Partial** identifies reusable code that does not produce the complete figure.
+**Unavailable** means there is no public generation workflow.
+
+| Figure | Result | Public workflow | Required inputs or limits |
+| --- | --- | --- | --- |
+| 1 | Recurrent network and critical slowing | Unavailable | Conceptual illustration. No script assembles the artwork. |
+| 2 | Empirical and simulated time courses | Local inputs · [fig_2_emprical_vs_simulated_TCs.py](../scripts/fig_2_emprical_vs_simulated_TCs.py) | Requires `data/hcp_subject_n7.pickle`. Runs three simulations and saves the trace plots in `results/figures/`. |
+| 3 | Regional fALFF and reliability | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | Needs regional markers and hierarchy labels. The active surface plot applies a signal-quality threshold. |
+| 4A–D | Regional fALFF and gain calibration | Bundled · [make_figure_4.py](../scripts/make_figure_4.py) | Reuses regional means from Figure 7 and simulation means from S3. [Inputs](../data/figure_4/README.md) · [Plot and caption](figure_4_caption.md) |
+| 4E | Cortical distance to criticality | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | The older gain calculations do not reproduce the bilateral maps. |
+| 5 | Regional power spectra and shape alignment | Local inputs · [make_figure_5.py](../scripts/make_figure_5.py) | Requires both spectral files and the markers listed above. Writes PNG and PDF to `figures/`. |
+| 6 | Peak within-region correlations and reliability | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | Requires rFCD peaks and hierarchy labels. The surface-map calls are disabled. |
+| 7 | Regional correlations and held-out predictions | Bundled · [make_figure_7.py](../scripts/make_figure_7.py) | [Aggregate tables](../data/figure_7/README.md) support the original 20/20 split by default. Use `--cohort additional40` or `--cohort both`. [Scores and interpretation](figure_7_caption.md) |
+| S1 | fALFF after temporal signal-to-noise ratio (tSNR) screening | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | The map and reliability plots use different tSNR inputs for the cutoff of 80. |
+| S2 | Within-network fALFF consistency | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | The script pools standardized values across participant pairs before squaring the correlation. |
+| S3 | Simulated fALFF across gain settings | Bundled · [make_figure_S3.py](../scripts/make_figure_S3.py) | Checks the [simulation summaries](../data/figure_S3/) and the [finite-range fit](figure_S3_caption.md). |
+| S4 | Effect of averaging simulation realizations | Partial · [4D inputs](../data/figure_4/README.md) | The five simulations per region are bundled. The comparison of one, three and five realizations has no dedicated plotting script. |
+| S5 | Analytical and simulated spectra | Local inputs · [make_figure_S5.py](../scripts/make_figure_S5.py) | Requires the spectral inputs above plus the gain sweep and simulated spectra in `results/`. The script header lists the CSV names. |
+| S6 | rFCD peaks after tSNR screening | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | Requires peak and tSNR files. The thresholded map call is disabled. |
+| S7 | Simulated correlation distributions and fit | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | Includes auditory-region calculations. The simulation overlays and goodness-of-fit workflow are missing. |
+| S8 | Participant-level fALFF and rFCD peaks | Unavailable | Requires matched fALFF and peak values for each participant and region. The existing scatterplots use a different measure. |

@@ -1,0 +1,33 @@
+{
+  "description": "Regional fALFF and recurrent network calibration, panels A through D",
+  "model": {
+    "N": 400,
+    "connection_probability": 0.2,
+    "effective_filter_peak_s": 1.3
+  },
+  "single_windows": {
+    "gain_settings": 60,
+    "realizations": 3,
+    "windows_per_realization": 1
+  },
+  "stationary_ensemble": {
+    "gain_settings": 15,
+    "realizations": 14,
+    "windows_per_realization": 4
+  },
+  "lh_simulations": {
+    "tau_ms": 120,
+    "realizations": 5,
+    "windows_per_realization": 1,
+    "network_seed": "2026111500 + 1000 * zero_based_realization + ROI_zero_based",
+    "noise_seed": "2027111500 + 1000 * zero_based_realization + ROI_zero_based"
+  },
+  "sha256": {
+    "figure_4/lh_simulations.csv": "64077ddd67eacd3b968468af63647902fe3648e571a946d5e7c3817118cf43c8",
+    "figure_4/network_means.csv": "0c4775c601e7a0144eb63f8da18719aacb93556571f7afde56b20f1ee3bd907e",
+    "figure_4/single_windows.csv": "991696d211397b73f233e003a3815c627a4e26cf6aeccdcb11f1fad80cccbea3",
+    "figure_7/regional_means.csv": "6049cceb82e87cd480981a83e4f69d8e687a2135a9d4d334e6ff8d78a347ee9a",
+    "figure_7/regional_color_scale.csv": "8ac38e45ebe6546a7ea66d6e44142bdc1673205e5ac3ad77a43a8a8ffe051135",
+    "figure_S3/tau120_network_means.csv": "c0cd51fa5e4ec78b53c64b9d3fd2eb01c3d2de1d49b8e9f87c5b02125229b3db"
+  }
+}
