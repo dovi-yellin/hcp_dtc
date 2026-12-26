@@ -16,7 +16,7 @@ git clone https://github.com/dovi-yellin/hcp_dtc.git
 cd hcp_dtc
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt -r requirements-figure-4.txt -r requirements-figure-7.txt -r requirements-figure-S3.txt
+python -m pip install -r requirements.txt -r requirements-figure-4.txt -r requirements-figure-7.txt -r requirements-figure-S3.txt -r requirements-figure-S4.txt
 python -m pip check
 python -m unittest discover -s tests -v
 ```
@@ -103,7 +103,7 @@ Run a linked script with `python scripts/<filename>` from the repository root.
 | S1 | fALFF after temporal signal-to-noise ratio (tSNR) screening | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | The map and reliability plots use different tSNR inputs for the cutoff of 80. |
 | S2 | Within-network fALFF consistency | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | The script pools standardized values across participant pairs before squaring the correlation. |
 | S3 | Simulated fALFF across gain settings | Bundled · [make_figure_S3.py](../scripts/make_figure_S3.py) | Checks the [simulation summaries](../data/figure_S3/) and the [finite-range fit](figure_S3_caption.md). |
-| S4 | Effect of averaging simulation realizations | Partial · [4D inputs](../data/figure_4/README.md) | The five simulations per region are bundled. The comparison of one, three and five realizations has no dedicated plotting script. |
+| S4 | Effect of averaging simulation realizations | Bundled · [make_figure_S4.py](../scripts/make_figure_S4.py) | Reuses the [4D inputs](../data/figure_4/README.md) for all 180 left-hemisphere regions with one, three and five realizations. [Plot and caption](figure_S4_caption.md) |
 | S5 | Analytical and simulated spectra | Local inputs · [make_figure_S5.py](../scripts/make_figure_S5.py) | Requires the spectral inputs above plus the gain sweep and simulated spectra in `results/`. The script header lists the CSV names. |
 | S6 | rFCD peaks after tSNR screening | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | Requires peak and tSNR files. The thresholded map call is disabled. |
 | S7 | Simulated correlation distributions and fit | Partial · [Regional markers](../scripts/HCP_criticality_markers_analysis.py) | Includes auditory-region calculations. The simulation overlays and goodness-of-fit workflow are missing. |
